@@ -1,0 +1,95 @@
+{
+    "info" : {
+        "generated_by" : "MachLine (c) 2023 USU Aerolab",
+        "executed" : "Tue Jun  9 10:00:41 2026"
+    },
+    "mesh_info" : {
+        "N_body_panels" : 3106,
+        "N_body_vertices" : 1641,
+        "N_wake_panels" : 54,
+        "average_characteristic_length" : 1.74566330452956E-001,
+        "max_flow_turning_angle" : 1.75097821956654E+002
+    },
+    "solver_results" : {
+        "solver_status_code" : 0,
+        "system_dimension" : 1641,
+        "timing" : {
+            "system_sorting" : 6.39150000000000E-003,
+            "preconditioner" : 6.52030000000000E-003,
+            "matrix_solver" : 1.11389530000000E+000
+        },
+        "iterations" : 480,
+        "system_lower_bandwidth" : 92,
+        "residual" : {
+            "max" : 4.83169060316868E-013,
+            "norm" : 3.98336848763581E-012
+        }
+    },
+    "pressure_calculations" : {
+        "second_order_rule" : {
+            "max" : 5.86392495527525E-001,
+            "min" : -5.24901128530290E-001
+        },
+        "slender_body_rule" : {
+            "max" : 5.00600315043554E-001,
+            "min" : -5.85172352139905E-001
+        },
+        "linear_rule" : {
+            "max" : 6.56778051977299E-001,
+            "min" : -5.22455936723612E-001
+        }
+    },
+    "total_forces" : {
+        "Cx" : 7.32691634489614E-003,
+        "Cy" : 0.00000000000000E+000,
+        "Cz" : 5.01950439524334E-002
+    },
+    "total_moments" : {
+        "CMx" : 0.00000000000000E+000,
+        "CMy" : -4.63272469436271E+001,
+        "CMz" : 0.00000000000000E+000
+    },
+    "input" : {
+        "flow" : {
+            "freestream_velocity" : [
+                    1.00000000000000E+000,
+                    0.00000000000000E+000,
+                    0.00000000000000E+000
+                ],
+            "freestream_mach_number" : 1.40000000000000E+000
+        },
+        "geometry" : {
+            "file" : "meshes\\JWB_CQ.stl",
+            "mirror_about" : "xz",
+            "singularity_order" : "lower",
+            "wake_model" : {
+                "wake_present" : true,
+                "append_wake" : true,
+                "N_panels" : 1
+            },
+            "reference" : {
+                "area" : 3.28000000000000E+001
+            }
+        },
+        "solver" : {
+            "formulation" : "dirichlet-source-free",
+            "control_point_offset" : 1.00000000000000E-007,
+            "matrix_solver" : "GMRES",
+            "run_checks" : true
+        },
+        "post_processing" : {
+            "pressure_rules" : {
+                "second-order" : true,
+                "isentropic" : false,
+                "slender-body" : true,
+                "linear" : true
+            }
+        },
+        "output" : {
+            "body_file" : "results/JWB_CQ.vtk",
+            "wake_file" : "wakes/JWB_CQ_wake.vtk",
+            "report_file" : "reports/JWB_CQ.json"
+        }
+    },
+    "total_runtime" : 3.75000000000000E+000
+}

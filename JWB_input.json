@@ -1,0 +1,41 @@
+{
+"flow": {
+"freestream_velocity": [
+1.0,
+0.0,
+0.0],
+"freestream_mach_number": 1.4
+},
+    "geometry": {
+        "file": "meshes\\JWB_CQ.stl",
+        "mirror_about" : "xz",
+        "singularity_order" : "lower",
+        "wake_model" : {
+            "wake_present" : true,
+            "append_wake" : true,
+            "N_panels" : 1
+        },
+        "reference": {
+            "area": 32.8
+        }
+    },
+    "solver": {
+        "formulation" : "dirichlet-source-free",
+        "control_point_offset" : 1e7,
+        "matrix_solver" : "GMRES",
+        "run_checks" : true
+    },
+    "post_processing": {
+        "pressure_rules": {
+            "second-order": true,
+            "isentropic": false,
+            "slender-body": true,
+            "linear": true
+        }
+    }
+,"output": {
+"body_file": "results/JWB_CQ.vtk",
+"wake_file": "wakes/JWB_CQ_wake.vtk",
+"report_file": "reports/JWB_CQ.json"
+}
+}
